@@ -1,0 +1,22 @@
+# eFootball 2026 Box Draw Simulator - Build Pipeline Configuration
+
+targets:
+  $default:
+    builders:
+      apk_builder:
+        enabled: true
+        generate_for:
+          - lib/main.dart
+        options:
+          platform: android
+          mode: release
+          output_path: build/app/outputs/flutter-apk/app-release.apk
+
+# Simple build commands definition for external continuous integration runners
+build_commands:
+  dependencies:
+    - flutter pub get
+  compile_apk:
+    - flutter build apk --release --no-tree-shake-icons
+  test:
+    - flutter test
